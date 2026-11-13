@@ -17,6 +17,9 @@ section '.data' data readable writeable
     dump_len        dd 128
     dd_skip         dw 0
     dd_line_bytes   dw 0
+	
+	msg_about db 'Program: debug86-win32',CR,LF
+        db 'Author: Bogdan Bogomolov (bogomollov)',CR,LF, 0
 
     msg_file_not_found  db 'File not found',CR,LF,0
     msg_file_not_found_len = $ - msg_file_not_found

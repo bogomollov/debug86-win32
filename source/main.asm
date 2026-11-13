@@ -34,6 +34,9 @@ start:
     invoke  SetConsoleOutputCP, 866
 
     invoke  SetConsoleCtrlHandler, ctrl_handler, 1
+	
+    mov     esi, msg_about
+    call    print_string
 
     mov     ecx, MEM_SIZE
     mov     edi, memory
