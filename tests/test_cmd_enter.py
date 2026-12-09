@@ -50,8 +50,23 @@ class TestEnterCommand(unittest.TestCase):
         input_data = "e 100\nAA BB-CC\r\nd 100 101\nq\n"
         res = run_debug(commands=input_data)
         self.assertEqual(res.returncode, 0)
+        self.assertIn("00.AA  00.BB-  AA.CC", res.stdout)
         # Byte at 100 was AA then overwritten by CC; byte at 101 is BB
         self.assertIn("CC BB", res.stdout)
+
+    def test_enter_interactive_minus_display(self):
+        """Pressing '-' displays '-' right after '<byte>.' on same line and line wrap."""
+        # Same line: advance with Space, then press '-' without entering digits
+        res_same = run_debug(commands="e 100\n -\r\nq\n")
+        self.assertEqual(res_same.returncode, 0)
+        self.assertIn("0958:0100 00.  00.-  00.", res_same.stdout)
+
+        # Boundary wrap: press '-' at 0100 to wrap back to 00FF, then enter AA
+        res_wrap = run_debug(commands="e 100\n-AA\r\nd 0FF 100\nq\n")
+        self.assertEqual(res_wrap.returncode, 0)
+        self.assertTrue(any(line.endswith("0958:0100 00.-") for line in res_wrap.lines))
+        self.assertTrue(any(line.startswith("0958:00FF 00.AA") for line in res_wrap.lines))
+        self.assertTrue(any("0958:00F0" in line and "AA" in line for line in res_wrap.lines))
 
     def test_enter_unclosed_string_quote(self):
         """Unclosed string literal triggers ^ Error."""

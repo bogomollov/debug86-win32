@@ -417,6 +417,11 @@ cmd_edit:
     call    .ce_commit_nibble
     mov     byte [edit_cell_done], 0
 
+    mov     byte [line_buffer], '-'
+    mov     esi, line_buffer
+    mov     ecx, 1
+    call    print_buffer
+
     dec     word [edit_off]
 
 .ce_int_minus_chk_line:
