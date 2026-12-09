@@ -75,7 +75,7 @@ section '.data' data readable writeable
         dw 'AX','BX','CX','DX','SP','BP','SI','DI','DS','ES','SS','CS','IP'
 
     flag_states     db 0, 0, 1, 0, 0, 0, 0, 0
-    flag_set_codes   db 'OV','DN','EI','NG','ZR','AC','PE','CY'
+    flag_set_codes   db 'OV','DN','EI','NG','ZF','AC','PE','CY'
     flag_clr_codes   db 'NV','UP','DI','PL','NZ','NA','PO','NC'
 
     flag_map:

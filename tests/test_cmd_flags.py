@@ -39,8 +39,8 @@ class TestFlagsCommand(unittest.TestCase):
         ]
         res = run_debug(cmds)
         self.assertEqual(res.returncode, 0)
-        # Should now be: OV DN EI NG ZR NA PO CY
-        self.assertIn("OV DN EI NG ZR", res.stdout)
+        # Should now be: OV DN EI NG ZF NA PO CY
+        self.assertIn("OV DN EI NG ZF", res.stdout)
 
     def test_rf_modify_of_sf_cf_flags(self):
         """Standard flag names OF SF CF set OV NG CY without BF error."""
@@ -70,7 +70,7 @@ class TestFlagsCommand(unittest.TestCase):
         self.assertEqual(res.returncode, 0)
         self.assertNotIn("BF error", res.stdout)
         flag_line = [line for line in res.lines if "OV DN" in line][-1]
-        self.assertIn("OV DN EI NG ZR AC PE CY", flag_line)
+        self.assertIn("OV DN EI NG ZF AC PE CY", flag_line)
 
     def test_rf_duplicate_alias_and_code_yields_df_error(self):
         """Using both standard flag name and DEBUG code for the same flag yields 'DF error'."""
