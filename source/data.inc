@@ -95,6 +95,14 @@ section '.data' data readable writeable
         flag_entry 'po', FLAG_PE, 0
         flag_entry 'cy', FLAG_CY, 1
         flag_entry 'nc', FLAG_CY, 0
+        flag_entry 'of', FLAG_OV, 1
+        flag_entry 'df', FLAG_DN, 1
+        flag_entry 'if', FLAG_EI, 1
+        flag_entry 'sf', FLAG_NG, 1
+        flag_entry 'zf', FLAG_ZR, 1
+        flag_entry 'af', FLAG_AC, 1
+        flag_entry 'pf', FLAG_PE, 1
+        flag_entry 'cf', FLAG_CY, 1
         db 0
 
 

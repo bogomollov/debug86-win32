@@ -42,6 +42,47 @@ class TestFlagsCommand(unittest.TestCase):
         # Should now be: OV DN EI NG ZR NA PO CY
         self.assertIn("OV DN EI NG ZR", res.stdout)
 
+    def test_rf_modify_of_sf_cf_flags(self):
+        """Standard flag names OF SF CF set OV NG CY without BF error."""
+        cmds = [
+            "rf",
+            "OF SF CF",
+            "r",
+            "q",
+        ]
+        res = run_debug(cmds)
+        self.assertEqual(res.returncode, 0)
+        self.assertNotIn("BF error", res.stdout)
+        flag_line = [line for line in res.lines if "OV UP" in line][-1]
+        self.assertIn("OV UP EI NG NZ NA PO CY", flag_line)
+
+    def test_rf_modify_all_standard_flag_names(self):
+        """All 8 standard flag names (OF DF IF SF ZF AF PF CF) set their respective flags."""
+        cmds = [
+            "rf",
+            "di",
+            "rf",
+            "of df if sf zf af pf cf",
+            "r",
+            "q",
+        ]
+        res = run_debug(cmds)
+        self.assertEqual(res.returncode, 0)
+        self.assertNotIn("BF error", res.stdout)
+        flag_line = [line for line in res.lines if "OV DN" in line][-1]
+        self.assertIn("OV DN EI NG ZR AC PE CY", flag_line)
+
+    def test_rf_duplicate_alias_and_code_yields_df_error(self):
+        """Using both standard flag name and DEBUG code for the same flag yields 'DF error'."""
+        cmds = [
+            "rf",
+            "of ov",
+            "q",
+        ]
+        res = run_debug(cmds)
+        self.assertEqual(res.returncode, 0)
+        self.assertIn("DF error", res.stdout)
+
     def test_rf_bad_flag_yields_bf_error(self):
         """Unrecognized flag code yields 'BF error'."""
         cmds = [
